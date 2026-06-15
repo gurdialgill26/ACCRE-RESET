@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Accra Reset — Three Initiatives Deep Dive</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f6f3;color:#1a1a1a;font-size:14px;line-height:1.6;}
+.page{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+/* HEADER */
+.hdr h1{font-size:20px;font-weight:500;margin-bottom:3px;}
+.hdr p{font-size:13px;color:#999;margin-bottom:1.25rem;}
+
+/* INITIATIVE TABS */
+.itabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.itab{border:none;border-radius:9px;padding:9px 20px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;opacity:.45;transition:opacity .15s;}
+.itab:hover{opacity:.7;}
+.itab.act{opacity:1;}
+.t-sign{background:#eeedfe;color:#26215c;}
+.t-sign.act{background:#534AB7;color:#fff;}
+.t-mk{background:#faeeda;color:#633806;}
+.t-mk.act{background:#BA7517;color:#fff;}
+.t-rio{background:#e1f5ee;color:#085041;}
+.t-rio.act{background:#1D9E75;color:#fff;}
+
+/* SECTIONS */
+.isec{display:none;}
+.isec.vis{display:block;}
+
+/* SECTION BLOCKS */
+.sblock{margin-bottom:1.75rem;}
+.slabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#bbb;margin-bottom:.75rem;}
+
+/* SNAPSHOT STRIP */
+.snap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:1.25rem;}
+.snap-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;padding:12px 14px;}
+.snap-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#bbb;margin-bottom:4px;}
+.snap-val{font-size:12.5px;color:#333;line-height:1.5;}
+.status-chip{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:5px;margin-bottom:4px;}
+
+/* DESCRIPTION CARD */
+.desc-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;padding:1rem 1.125rem;font-size:13px;color:#333;line-height:1.65;}
+
+/* CHALLENGE GRID */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:11px;}
+.ch-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;overflow:hidden;}
+.ch-top{height:3px;}
+.ch-body{padding:12px 14px;}
+.ch-cat{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.ch-items{display:flex;flex-direction:column;gap:5px;}
+.ch-item{font-size:12px;color:#444;line-height:1.45;padding-left:12px;position:relative;}
+.ch-item::before{content:'—';position:absolute;left:0;color:#ccc;}
+
+/* GOAL CARD */
+.goal-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;overflow:hidden;}
+.goal-body{padding:12px 14px;}
+.goal-title{font-size:12px;font-weight:600;color:#555;margin-bottom:5px;}
+.goal-text{font-size:12.5px;color:#333;line-height:1.55;}
+
+/* CONTRIBUTION */
+.contrib-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.contrib-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;overflow:hidden;}
+.contrib-top{height:3px;}
+.contrib-body{padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
+.contrib-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.contrib-text{font-size:12.5px;color:#333;line-height:1.55;}
+.mech-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.mech{font-size:10px;padding:2px 8px;border-radius:5px;background:#f4f3ef;color:#666;border:0.5px solid #e2dfd7;}
+
+/* PRECEDENTS */
+.prec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;}
+.prec-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.prec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.prec-name{font-size:12.5px;font-weight:500;line-height:1.35;}
+.prec-loc{font-size:10px;color:#999;white-space:nowrap;}
+.prec-what{font-size:11.5px;color:#444;line-height:1.45;}
+.prec-lesson{font-size:11px;color:#777;background:#f7f6f3;border-radius:6px;padding:5px 8px;line-height:1.4;}
+.prec-lesson strong{color:#555;font-size:10px;display:block;margin-bottom:1px;text-transform:uppercase;letter-spacing:.04em;}
+
+/* DELIVERY OPTIONS */
+.del-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.del-card{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
+.del-top-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.del-type{font-size:10px;font-weight:500;padding:2px 8px;border-radius:5px;background:#f1efe8;color:#555;}
+.del-feas{font-size:18px;font-weight:500;line-height:1;}
+.del-fsub{font-size:9px;color:#bbb;text-align:right;}
+.fbar-w{height:3px;background:#eee;border-radius:2px;overflow:hidden;margin-top:-4px;}
+.fbar{height:100%;border-radius:2px;}
+.del-title{font-size:12.5px;font-weight:500;line-height:1.35;}
+.del-pills{display:flex;gap:4px;flex-wrap:wrap;}
+.pill{font-size:10px;padding:2px 7px;border-radius:5px;border:0.5px solid;}
+.pl{background:#eaf3de;border-color:#c0dd97;color:#3b6d11;}
+.pm{background:#faeeda;border-color:#fac775;color:#854f0b;}
+.ph{background:#fcebeb;border-color:#f7c1c1;color:#a32d2d;}
+.rl{background:#eaf3de;border-color:#c0dd97;color:#3b6d11;}
+.rm{background:#faeeda;border-color:#fac775;color:#854f0b;}
+.rh{background:#fcebeb;border-color:#f7c1c1;color:#a32d2d;}
+.pt{background:#f1efe8;border-color:#d5d2c8;color:#666;}
+.del-desc{font-size:11.5px;color:#555;line-height:1.4;}
+
+.foot{margin-top:2rem;padding-top:1rem;border-top:0.5px solid #e8e8e8;font-size:11px;color:#ccc;}
+@media(max-width:580px){
+  .ch-grid,.contrib-grid,.prec-grid,.del-grid,.snap{grid-template-columns:1fr;}
+  .itab{padding:7px 14px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <h1>Three Initiatives — Deep Dive</h1>
+  <p>SIGN · Masterkey · HLCG-RIO — initiative overview, challenges, our contribution, government precedents, and delivery options</p>
+</div>
+
+<div class="itabs">
+  <button class="itab t-sign act" id="tb-sign" onclick="showI('sign')">SIGN — Negotiation</button>
+  <button class="itab t-mk" id="tb-mk" onclick="showI('mk')">Masterkey — Digital Passport</button>
+  <button class="itab t-rio" id="tb-rio" onclick="showI('rio')">HLCG-RIO — Accountability</button>
+</div>
+
+<!-- ============================================================
+     SIGN
+     ============================================================ -->
+<section class="isec vis" id="sec-sign">
+
+  <!-- Snapshot -->
+  <div class="sblock">
+    <div class="slabel">Initiative snapshot</div>
+    <div class="snap">
+      <div class="snap-card">
+        <div class="snap-label">Full name</div>
+        <div class="snap-val">Sovereign Integrity and Governance through Negotiation</div>
+        <span class="status-chip" style="background:#eeedfe;color:#26215c;">Launched May 2026</span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">For whom</div>
+        <div class="snap-val">African government officials negotiating sovereign deals — mineral rights, pharmaceutical procurement, debt restructuring, trade agreements, digital infrastructure, energy</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Who is involved</div>
+        <div class="snap-val">Sankoree Institute · Accra Reset Secretariat · Finance, Trade &amp; Natural Resources ministries · Expert faculty · First cohorts being recruited now</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Initiative area</div>
+        <div class="snap-val">Institutional Capacity — one of 3 Accra Reset pillars. Covers all 6 sovereign deal sectors. Delivered through Deal Labs (simulation-based).</div>
+      </div>
+    </div>
+    <div class="desc-card">
+      SIGN trains African government officials to negotiate sovereign deals through simulation-based practice — not just legal and technical briefings. The gap it fills: African governments consistently reach unfavorable outcomes not because they lack legal frameworks, but because the individuals at the negotiating table lack psychological preparation for the conditions of actual high-stakes negotiations. Asymmetric information, anchoring by powerful counterparties, and time pressure under which commitments are extracted are behavioral problems, not structural ones. SIGN is the first program in the world to address sovereign negotiation at this level — and its content is still being built.
+    </div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="sblock">
+    <div class="slabel">Challenges across categories</div>
+    <div class="ch-grid">
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ef5350;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#c62828;">Political</div>
+          <div class="ch-items">
+            <div class="ch-item">Private sector counterparties (mining companies, pharma corps) benefit from current skill asymmetry — they have strong incentives to resist better-trained government negotiators</div>
+            <div class="ch-item">Inter-ministry competition over who "owns" negotiation training (Foreign Affairs vs. Finance vs. Natural Resources)</div>
+            <div class="ch-item">Risk of trained negotiators being captured post-training by private law firms and consultancies — brain drain</div>
+            <div class="ch-item">Governments may resist training that implicitly acknowledges gaps in current negotiation capacity</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#66bb6a;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#2e7d32;">Social</div>
+          <div class="ch-items">
+            <div class="ch-item">Senior officials may resist being "trained" — professional identity and seniority norms make attendance at learning programs feel beneath rank</div>
+            <div class="ch-item">Negotiation rooms in most African governments are male-dominated — SIGN design needs to consider whether it challenges or reinforces this</div>
+            <div class="ch-item">Language and regional variation — content developed in English may not serve Francophone and Lusophone negotiators equally</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ffa726;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#e65100;">Implementation</div>
+          <div class="ch-items">
+            <div class="ch-item">Content is being built from scratch — no existing framework to iterate on, everything must be created</div>
+            <div class="ch-item">Senior officials have limited time — getting sitting negotiators to attend multi-day Deal Labs requires high-level institutional buy-in</div>
+            <div class="ch-item">Simulation quality risk — poorly designed simulations can teach wrong mental models and habits (worse than no training)</div>
+            <div class="ch-item">Transfer problem: skills learned in training environments often don't transfer to real deal conditions under actual pressure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ab47bc;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#6a1b9a;">Longevity</div>
+          <div class="ch-items">
+            <div class="ch-item">One-cohort programs don't create systemic change — trained negotiators leave ministries and the knowledge leaves with them</div>
+            <div class="ch-item">No built-in mechanism to update curriculum as deal environments change (new commodity cycles, digital infrastructure, new debt instruments)</div>
+            <div class="ch-item">Without alumni networks and peer learning structures, knowledge stays individual, not institutional</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="goal-card" style="margin-top:11px;">
+      <div class="ch-top" style="background:#534AB7;"></div>
+      <div class="goal-body">
+        <div class="goal-title">Their goal</div>
+        <div class="goal-text">African government negotiators who consistently achieve better sovereign deals — particularly in minerals, pharmaceuticals, and debt — reducing structural dependence on expensive foreign legal and technical advisers. The long-term outcome is a generation of African officials who can hold their own in deal rooms with multinational corporations and creditor institutions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Contribution -->
+  <div class="sblock">
+    <div class="slabel">Our behavioral science contribution</div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#d1d1d1;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#aaa;">What is currently missing</div>
+          <div class="contrib-text">Every existing sovereign negotiation training tool globally — NRGI's "Getting a Good Deal," AfDB ANRC tools, UNITAR programs — is technical and legal only. There is no behavioral or psychological component in any of them. The gap is real, documented, and uncontested even by the organizations running these programs.</div>
+        </div>
+      </div>
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#534AB7;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#534AB7;">What we bring</div>
+          <div class="contrib-text">Behavioral curriculum module covering anchoring, framing, and loss aversion in sovereign deal contexts. Pre-negotiation debiasing toolkit (pre-mortem, red team, counterpart modeling). Simulation design methodology with structured debrief. Stress inoculation framework for high-stakes conditions. Real-deal feedback loop so training improves with each cohort.</div>
+          <div class="mech-row">
+            <span class="mech">Anchoring</span><span class="mech">Loss framing</span><span class="mech">Commitment traps</span>
+            <span class="mech">Counterpart modeling</span><span class="mech">Stress inoculation</span>
+            <span class="mech">Debrief design</span><span class="mech">Coalition psychology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Precedents -->
+  <div class="sblock">
+    <div class="slabel">What other governments and policymakers have done</div>
+    <div class="prec-grid">
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">FBI Crisis Negotiation Unit</div><div class="prec-loc">USA · 1970s–present</div></div>
+        <div class="prec-what">Shifted from tactical to behavioral training — agents learn psychology of the counterpart, cognitive de-escalation, reframing under pressure. Structured debrief after every real negotiation. Methods now used by law enforcement in 40+ countries.</div>
+        <div class="prec-lesson"><strong>Lesson for SIGN</strong>Behavioral training outperforms tactical training when conditions are uncertain and pressure is high. Debrief culture is what converts experience into skill — not the experience itself.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Military Stress Inoculation</div><div class="prec-loc">USA / UK / Israel · ongoing</div></div>
+        <div class="prec-what">Deliberately training under simulated high-stress conditions (noise, time pressure, ambiguity, physical fatigue) so real-world stress becomes familiar rather than overwhelming. Applied in US Army, IDF, UK SAS selection. Backed by 40+ years of military psychology research.</div>
+        <div class="prec-lesson"><strong>Lesson for SIGN</strong>Deal Labs must replicate the psychological conditions of real negotiations — time pressure, asymmetric power, incomplete information — not just the content. Otherwise skills don't transfer.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">DiploFoundation</div><div class="prec-loc">Geneva · 2000s–present</div></div>
+        <div class="prec-what">Trains diplomats from small and developing states in negotiation — strong on process and protocol, weak on psychological dimensions. No simulation component. Acknowledged by their own faculty as a limitation. Strong alumni network.</div>
+        <div class="prec-lesson"><strong>Lesson for SIGN</strong>The behavioral gap in sovereign negotiation training is real and acknowledged even by the leading organization in this space. This validates our entry point — not competition, but complementary.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Doha Declaration coalition</div><div class="prec-loc">WTO · 2001</div></div>
+        <div class="prec-what">Developing countries achieved a landmark win on pharmaceutical patents through behavioral strategy — coalition building, strategic civil society mobilization, credible threat of compulsory licensing — not through technical or legal argument alone. South Africa, Brazil, India led the coalition despite extreme pressure from US pharma lobby.</div>
+        <div class="prec-lesson"><strong>Lesson for SIGN</strong>Cognitive and coalition strategy matters as much as legal preparation in sovereign deal contexts. Technical capacity alone has never been sufficient — and Doha proves structurally weaker parties can win.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delivery Options -->
+  <div class="sblock">
+    <div class="slabel">How we could deliver this — proposal options</div>
+    <div class="del-grid">
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Training — curriculum</span><div><div class="del-feas" style="color:#27500a;">9</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:90%;background:#27500a;"></div></div>
+        <div class="del-title">Behavioral negotiation module for Deal Labs</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Core behavioral content — anchoring, framing, counterpart modeling — delivered as a standalone module within Deal Labs. Designed so SIGN facilitators can run it independently after handoff.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Written — framework paper</span><div><div class="del-feas" style="color:#27500a;">9</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:90%;background:#27500a;"></div></div>
+        <div class="del-title">Behavioral science of sovereign negotiation</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Flagship intellectual piece establishing the behavioral argument for why African governments consistently underperform in deal rooms. Published under Global College of Advisors — establishes credibility across the whole Accra Reset.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Tool — assessment</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Negotiator debiasing toolkit</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1 month</span></div>
+        <div class="del-desc">Practical pre-negotiation checklist: pre-mortem, red team, counterpart modeling worksheet. Used by SIGN-trained officials before entering live deal processes. Standalone PDF/workbook.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Training — simulation</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Deal Lab scenario design methodology</div>
+        <div class="del-pills"><span class="pill pm">Cost: medium</span><span class="pill rl">Risk: low</span><span class="pill pt">2–3 months</span></div>
+        <div class="del-desc">Design the scenario structure, role cards, facilitator notes, and debrief guide for one sector. Produce a reusable template SIGN uses to build simulations for the remaining five sectors independently.</div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     MASTERKEY
+     ============================================================ -->
+<section class="isec" id="sec-mk">
+
+  <!-- Snapshot -->
+  <div class="sblock">
+    <div class="slabel">Initiative snapshot</div>
+    <div class="snap">
+      <div class="snap-card">
+        <div class="snap-label">Full name</div>
+        <div class="snap-val">Masterkey — Digital Skills Passport for African Labor Mobility</div>
+        <span class="status-chip" style="background:#faeeda;color:#633806;">Active — Phase 1</span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">For whom</div>
+        <div class="snap-val">150,000 African workers — 70% women target — seeking cross-border employment with recognized, portable credentials</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Who is involved</div>
+        <div class="snap-val">Accra Reset Secretariat · Governments of Ghana, Rwanda, Kenya (Phase 1) · Employers in receiving countries · Workers · Digital infrastructure providers</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Initiative area</div>
+        <div class="snap-val">Economic Transformation — only Accra Reset initiative where members of the public interact directly with the system. Workers enroll; employers verify.</div>
+      </div>
+    </div>
+    <div class="desc-card">
+      Masterkey is a digital skills passport enabling African workers to carry verified credentials across borders — making qualifications recognized and portable in receiving countries. It directly targets the structural problem that African labor mobility is blocked by lack of mutual credential recognition. The design challenge is behavioral, not technical: even well-built digital credential systems fail when workers don't trust them, employers don't recognize them, or the population they're meant to serve finds them more burdensome than helpful. The EU's Europass failed for exactly this reason. M-Pesa succeeded for the opposite reason. The difference was behavioral design from the start.
+    </div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="sblock">
+    <div class="slabel">Challenges across categories</div>
+    <div class="ch-grid">
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ef5350;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#c62828;">Political</div>
+          <div class="ch-items">
+            <div class="ch-item">Credential recognition requires bilateral political agreements between sending and receiving countries — a diplomatic challenge separate from the product</div>
+            <div class="ch-item">Immigration politics in receiving countries: digital labor mobility can face political backlash from domestic labor groups</div>
+            <div class="ch-item">Data sovereignty: which government holds the data and who has access across jurisdictions is politically contentious</div>
+            <div class="ch-item">Ghana, Rwanda, and Kenya have different political priorities around labor — alignment requires ongoing management</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#66bb6a;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#2e7d32;">Social</div>
+          <div class="ch-items">
+            <div class="ch-item">Public distrust of government digital systems — documented track record of exclusion, surveillance, and data breaches across Africa</div>
+            <div class="ch-item">70% women target: specific barriers include care responsibilities, lower average digital literacy, intra-household control over mobility and income decisions, safety concerns about cross-border data</div>
+            <div class="ch-item">Informal workers often lack formal employment histories — the system may exclude the most precarious workers it's meant to help</div>
+            <div class="ch-item">Community skepticism: does this help workers, or primarily help governments track migrant populations?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ffa726;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#e65100;">Implementation</div>
+          <div class="ch-items">
+            <div class="ch-item">Employer adoption in receiving countries — employers don't recognize or trust a credential from another government they've never heard of</div>
+            <div class="ch-item">Verification infrastructure: how does an employer outside Ghana verify a credential issued in Rwanda?</div>
+            <div class="ch-item">Digital access gap: significant proportion of target workers may not have reliable smartphone or internet access</div>
+            <div class="ch-item">Product maturity unclear — how technically complete Masterkey currently is as a platform is not publicly documented</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ab47bc;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#6a1b9a;">Longevity</div>
+          <div class="ch-items">
+            <div class="ch-item">Early bad experiences destroy word-of-mouth adoption — if first users find the credential not recognized, the system stalls</div>
+            <div class="ch-item">Political continuity risk: if administration changes in Ghana or Rwanda, does the program survive?</div>
+            <div class="ch-item">Funding model unclear: worker fees create access barriers; government subsidy depends on political will; employer fees require adoption first</div>
+            <div class="ch-item">70% women target will drift toward easier-to-reach male workers without sustained intentional design pressure</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="goal-card" style="margin-top:11px;">
+      <div class="ch-top" style="background:#BA7517;"></div>
+      <div class="goal-body">
+        <div class="goal-title">Their goal</div>
+        <div class="goal-text">150,000 African workers — 70% women — with portable, trusted credentials that enable cross-border employment access and better economic outcomes, while building the evidence base for a broader African labor mobility framework. The long-term vision is credential mutual recognition across African labor markets analogous to what the EU Blue Card attempted (but ultimately underpowered).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Contribution -->
+  <div class="sblock">
+    <div class="slabel">Our behavioral science contribution</div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#d1d1d1;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#aaa;">What is currently missing</div>
+          <div class="contrib-text">No behavioral design exists for the Masterkey adoption and trust architecture. The current design (based on public information) appears focused on technical credential infrastructure without addressing why workers would enroll, why employers would accept it, or what specifically the gender barriers are for the 70% women target. These are behavioral design questions the platform cannot answer without separate investigation.</div>
+        </div>
+      </div>
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#BA7517;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#BA7517;">What we bring</div>
+          <div class="contrib-text">Worker enrollment behavioral architecture (trusted intermediary model, demand-first design). Gender-specific barrier mapping with design responses — treated as a separate design problem, not a subset of the general one. Employer-side trust architecture for receiving countries. Behavioral M&E framework that tracks trust and adoption quality, not just enrollment headcount.</div>
+          <div class="mech-row">
+            <span class="mech">Default enrollment</span><span class="mech">Social proof</span>
+            <span class="mech">Identity framing</span><span class="mech">Trusted intermediary</span>
+            <span class="mech">Intra-household dynamics</span><span class="mech">Demand-driven design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Precedents -->
+  <div class="sblock">
+    <div class="slabel">What other governments and policymakers have done</div>
+    <div class="prec-grid">
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">UK Government Digital Service</div><div class="prec-loc">UK · 2012–present</div></div>
+        <div class="prec-what">Behavioral design embedded in GOV.UK from day one — default settings, simplified language, user testing at every stage. Dramatically higher uptake than previous government digital services. Influenced digital government design globally. Now a global standard for how to build public digital services.</div>
+        <div class="prec-lesson"><strong>Lesson for Masterkey</strong>Behavioral design of digital enrollment is not an add-on — it's what determines whether the product gets used. Design for the decision the worker has to make in the first 5 minutes, not the system architecture.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">M-Pesa</div><div class="prec-loc">Kenya · 2007–present</div></div>
+        <div class="prec-what">Trusted intermediary (Safaricom, not government) + immediate personal utility (send money home today) + cultural fit with existing money transfer norms = mass adoption. Rural household income increased 5–30%. Tanzania adaptation failed because behavioral context wasn't re-analyzed for different migration and community structures.</div>
+        <div class="prec-lesson"><strong>Lesson for Masterkey</strong>Trust transfers from a known intermediary — not from government branding. The question "who vouches for this to the worker?" is the most important behavioral design decision Masterkey will make.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Europass</div><div class="prec-loc">EU · 2005–present</div></div>
+        <div class="prec-what">EU skills passport system designed for what credential issuers wanted to record, not what workers or employers needed in a transaction. Workers saw no immediate personal utility. Employers in receiving countries didn't trust or recognize it. Enrollment stalled across most member states despite political backing and significant investment.</div>
+        <div class="prec-lesson"><strong>Lesson for Masterkey</strong>If a worker can't answer "what do I get from this in the first 30 days?", they don't enroll. Supply-driven credential design fails. Masterkey must be demand-driven from the worker's perspective and the employer's perspective simultaneously.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">India Aadhaar</div><div class="prec-loc">India · 2010–present</div></div>
+        <div class="prec-what">Largest digital ID system in history — 1.3 billion enrollments. Fast adoption where tied to tangible benefits (subsidies, banking access). But documented exclusion risk: people without clean biometric data (elderly, manual laborers, migrants) were locked out of benefits. Surveillance concerns emerged as data was connected across systems.</div>
+        <div class="prec-lesson"><strong>Lesson for Masterkey</strong>Scale and trust are separate problems — solving one doesn't solve the other. And the most precarious workers (the 70% women target) are the most likely to be excluded by design flaws that seem small at the system level.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delivery Options -->
+  <div class="sblock">
+    <div class="slabel">How we could deliver this — proposal options</div>
+    <div class="del-grid">
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Design — adoption</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Worker enrollment behavioral architecture</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Behavioral audit of M-Pesa vs. Europass → design principles → brief for the Masterkey product team covering trusted intermediary, demand-first design, and social proof. No fieldwork for initial version.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Tool — M&amp;E</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Behavioral outcome measurement framework</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">3–4 weeks</span></div>
+        <div class="del-desc">Theory of change with testable behavioral assumptions at each stage. Tracks trust in the system, repeat use, referral behavior, and employer retention of Masterkey workers — not just enrollment headcount.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Research — gender</span><div><div class="del-feas" style="color:#3b6d11;">7</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:70%;background:#3b6d11;"></div></div>
+        <div class="del-title">Gender-specific adoption barriers study</div>
+        <div class="del-pills"><span class="pill pm">Cost: medium</span><span class="pill rl">Risk: low</span><span class="pill pt">2–3 months</span></div>
+        <div class="del-desc">Qualitative research with women workers in Ghana/Kenya — care burden, digital safety, intra-household dynamics. Requires local partner (Busara/IPA). Produces barrier taxonomy and design responses specifically for the 70% women target.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Tool — trust</span><div><div class="del-feas" style="color:#3b6d11;">7</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:70%;background:#3b6d11;"></div></div>
+        <div class="del-title">Employer-side trust architecture</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Design brief for how Masterkey presents credentials to employers in receiving countries — familiarity bias, verification anxiety, trusted co-signing intermediary design. A separate document from the worker-side architecture.</div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     HLCG-RIO
+     ============================================================ -->
+<section class="isec" id="sec-rio">
+
+  <!-- Snapshot -->
+  <div class="sblock">
+    <div class="slabel">Initiative snapshot</div>
+    <div class="snap">
+      <div class="snap-card">
+        <div class="snap-label">Full name</div>
+        <div class="snap-val">High-Level Coordination Group — Regulatory Implementation Office</div>
+        <span class="status-chip" style="background:#e1f5ee;color:#085041;">Active</span>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">For whom</div>
+        <div class="snap-val">Accountability mechanism serving African heads of state and governments. The entities being tracked are 12 HLCG institutional principals — WHO, Gavi, Global Fund, CEPI, and others.</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Who is involved</div>
+        <div class="snap-val">12 HLCG principals · Accra Reset Secretariat · Presidential Council · Country-level health ministries · Civil society (currently absent from design)</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-label">Initiative area</div>
+        <div class="snap-val">Health — accountability layer of the health sovereignty agenda. Entirely policymaker-to-institution facing. The public is not in the room at any stage.</div>
+      </div>
+    </div>
+    <div class="desc-card">
+      HLCG-RIO tracks whether 12 major global health institutions deliver on their commitments at country level across Africa. The fundamental problem it exists to solve: these institutions consistently make commitments in global health forums — at the World Health Assembly, at Gavi board meetings, at Global Fund replenishments — that don't translate into changed health outcomes at country level in Africa. RIO is meant to create an accountability mechanism that closes this gap. But what accountability actually means in this context, what the specific commitments are, and what creates genuine behavioral pressure on institutions this powerful — these are open design questions.
+    </div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="sblock">
+    <div class="slabel">Challenges across categories</div>
+    <div class="ch-grid">
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ef5350;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#c62828;">Political</div>
+          <div class="ch-items">
+            <div class="ch-item">WHO, Gavi, and the Global Fund don't report to African heads of state — the political authority relationship is fundamentally asymmetric</div>
+            <div class="ch-item">Institutions being tracked may cooperate with designing accountability mechanisms in ways that defang them — defining metrics they know they'll hit</div>
+            <div class="ch-item">Accra Reset must maintain working relationships with these institutions — a too-adversarial accountability mechanism damages those relationships</div>
+            <div class="ch-item">HLCG member countries may have bilateral relationships with WHO/Gavi that make them reluctant to push hard on accountability</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#66bb6a;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#2e7d32;">Social</div>
+          <div class="ch-items">
+            <div class="ch-item">Civil society and communities — the actual beneficiaries of health commitments — are entirely absent from HLCG design, so accountability runs between institutions without connecting to affected populations</div>
+            <div class="ch-item">Language of "accountability" feels adversarial to institutions that see themselves as health system partners, not actors being audited</div>
+            <div class="ch-item">North-South power dynamics: African institutions asking wealthy multilaterals to account for themselves requires careful framing management</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ffa726;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#e65100;">Implementation</div>
+          <div class="ch-items">
+            <div class="ch-item">What exactly are the commitments being tracked? HLCG commitments are often aspirational and vague — specific measurable targets with named owners and timelines don't yet exist</div>
+            <div class="ch-item">Who does the tracking? Independent secretariat vs. internal creates very different credibility for the mechanism</div>
+            <div class="ch-item">Health data quality at country level is unreliable, delayed, or politically managed — you can't build accountability on bad data</div>
+            <div class="ch-item">Dashboard infrastructure must be built and maintained — a technical + political + behavioral challenge simultaneously</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-top" style="background:#ab47bc;"></div>
+        <div class="ch-body">
+          <div class="ch-cat" style="color:#6a1b9a;">Longevity</div>
+          <div class="ch-items">
+            <div class="ch-item">Accountability salience spikes around HLCG meetings and disappears between them — without continuous tracking, it becomes a performative exercise</div>
+            <div class="ch-item">Personnel turnover at WHO, Gavi etc. means institutional memory of commitments is weak — new leadership doesn't feel bound by predecessors' pledges</div>
+            <div class="ch-item">If mechanism doesn't produce visible consequences in first 2 years, institutional actors learn to ignore it — the window for establishing credibility is short</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="goal-card" style="margin-top:11px;">
+      <div class="ch-top" style="background:#1D9E75;"></div>
+      <div class="goal-body">
+        <div class="goal-title">Their goal</div>
+        <div class="goal-text">A mechanism that makes HLCG institutional principals demonstrably accountable for health delivery at country level across Africa — not just in communiqués and reports, but in changed outcomes in African health systems. Specifically: connecting global-level commitments to country-level implementation in a traceable, named, time-bound way that creates genuine institutional pressure rather than just information visibility.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Contribution -->
+  <div class="sblock">
+    <div class="slabel">Our behavioral science contribution</div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#d1d1d1;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#aaa;">What is currently missing</div>
+          <div class="contrib-text">RIO has an accountability concept but no behavioral design. Two specific gaps: (1) No framework for defining what the commitments should be — current HLCG language is aspirational, not behaviorally actionable. (2) No design for what makes accountability felt rather than just visible — dashboards without behavioral pressure architecture don't change institutional behavior. Information visibility is not the same as accountability.</div>
+        </div>
+      </div>
+      <div class="contrib-card">
+        <div class="contrib-top" style="background:#1D9E75;"></div>
+        <div class="contrib-body">
+          <div class="contrib-label" style="color:#1D9E75;">What we bring</div>
+          <div class="contrib-text">Framework for defining accountable commitments — specific, named, time-bound, measurable. Behavioral accountability design for the RIO dashboard: named individuals not institutions, peer comparison between principals, narrative consequence framing, countdown mechanics. Pre-commitment protocol for HLCG dialogues so commitments are extracted before the meeting ends, not drafted in communiqués afterward. Evidence synthesis on what makes institutional accountability work vs. fail.</div>
+          <div class="mech-row">
+            <span class="mech">Accountability salience</span><span class="mech">Peer comparison</span>
+            <span class="mech">Public naming</span><span class="mech">Loss framing</span>
+            <span class="mech">Pre-commitment</span><span class="mech">Diffuse accountability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Precedents -->
+  <div class="sblock">
+    <div class="slabel">What other governments and policymakers have done</div>
+    <div class="prec-grid">
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Rwanda Imihigo</div><div class="prec-loc">Rwanda · 2006–present</div></div>
+        <div class="prec-what">President signs annual performance contracts with every district mayor — named, specific, publicly reviewed each year. Mayors know each other's scores (peer comparison). The social identity weight of the presidential relationship creates genuine felt pressure. Consistently improved district-level service delivery across health, education, and agriculture over 18 years.</div>
+        <div class="prec-lesson"><strong>Lesson for HLCG-RIO</strong>Named public commitment with peer comparison creates genuine behavioral pressure at institutional level — in Africa, with African institutions. This is the closest existing model for what RIO is trying to build at the multilateral level.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Blair PM Delivery Unit</div><div class="prec-loc">UK · 2001–2007</div></div>
+        <div class="prec-what">Dedicated unit tracking named delivery targets for every UK government department. Weekly data reviews. Named ownership at permanent secretary level. Consequences for missing targets were real and visible at cabinet level. The "deliverology" methodology has since been replicated in 30+ countries including Pakistan, Malaysia, Canada, Chile, and several African governments.</div>
+        <div class="prec-lesson"><strong>Lesson for HLCG-RIO</strong>Accountability works when there is a dedicated tracking function, named ownership, and visible consequences for senior leadership — not just dashboard reporting. The RIO Secretariat needs to function like the PM Delivery Unit, not like a reporting office.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Global Fund performance-based disbursement</div><div class="prec-loc">Global · 2002–present</div></div>
+        <div class="prec-what">Funding to recipient countries tied to measurable health outcomes — money only flows if results are demonstrated. Changed institutional behavior of recipients in ways that aspirational commitments never did. But: institutions often learn to optimize for the metrics rather than the underlying health outcomes. Proxy metrics become the target.</div>
+        <div class="prec-lesson"><strong>Lesson for HLCG-RIO</strong>Financial consequences create behavioral pressure that reporting obligations alone don't. But outcome metrics must be carefully designed or institutions game the process. RIO needs outcome metrics, not just process compliance indicators.</div>
+      </div>
+
+      <div class="prec-card">
+        <div class="prec-head"><div class="prec-name">Uganda community score cards</div><div class="prec-loc">Uganda · 2000s–present</div></div>
+        <div class="prec-what">Communities publicly grade health facility performance on specific criteria. Facilities respond to community pressure in ways they don't respond to institutional oversight alone. Civil society facilitators support the process. Has produced documented improvements in service quality and provider behavior across multiple districts.</div>
+        <div class="prec-lesson"><strong>Lesson for HLCG-RIO</strong>Accountability that connects to affected communities — the people whose health outcomes are the subject of HLCG commitments — creates different and more durable pressure than institution-to-institution tracking. Civil society inclusion is not a values question; it's a mechanism design question.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delivery Options -->
+  <div class="sblock">
+    <div class="slabel">How we could deliver this — proposal options</div>
+    <div class="del-grid">
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Written — synthesis</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Why commitments don't reach countries: a behavioral analysis</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Evidence synthesis on why global health commitments fail at country level — organizational distance, diffuse accountability, present bias in institutions. Published under Global College of Advisors. Gives RIO its behavioral theory of change.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Design — framework</span><div><div class="del-feas" style="color:#27500a;">8</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:80%;background:#27500a;"></div></div>
+        <div class="del-title">Accountability commitment framework</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rl">Risk: low</span><span class="pill pt">1–2 months</span></div>
+        <div class="del-desc">Define what a behaviorally actionable HLCG commitment looks like: specific, named owner, time-bound, measurable outcome (not process). Framework that RIO Secretariat uses to negotiate the right kind of commitment language from the 12 principals at each HLCG dialogue.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Tool — dashboard</span><div><div class="del-feas" style="color:#ba7517;">6</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:60%;background:#ba7517;"></div></div>
+        <div class="del-title">Behavioral accountability dashboard design</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rm">Risk: medium</span><span class="pill pt">2–3 months</span></div>
+        <div class="del-desc">Design brief for RIO dashboard: named individuals not institutions, peer comparison between principals, narrative framing of consequences, countdown to commitment deadlines. Based on behavioral audit of Global Fund, WHO, and PEPFAR dashboards.</div>
+      </div>
+
+      <div class="del-card">
+        <div class="del-top-row"><span class="del-type">Process — dialogue</span><div><div class="del-feas" style="color:#ef9f27;">5</div><div class="del-fsub">feasibility</div></div></div>
+        <div class="fbar-w"><div class="fbar" style="width:50%;background:#ef9f27;"></div></div>
+        <div class="del-title">HLCG dialogue pre-commitment protocol</div>
+        <div class="del-pills"><span class="pill pl">Cost: low</span><span class="pill rh">Risk: high</span><span class="pill pt">2 months</span></div>
+        <div class="del-desc">Structured agenda design so commitments are named and milestone-anchored before each HLCG dialogue ends — not vague communiqué language after. High risk: institutional principals may resist binding language. Framing as "clarity for implementation" not "audit" is critical.</div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="foot">Accra Reset behavioral science partnership — June 2026. Challenge analysis draws on published research, Accra Reset public materials, and development sector literature. Government precedents are independently documented programs.</div>
+
+</div>
+
+<script>
+function showI(name) {
+  ['sign','mk','rio'].forEach(function(n) {
+    document.getElementById('sec-'+n).classList.toggle('vis', n===name);
+    document.getElementById('tb-'+n).classList.toggle('act', n===name);
+  });
+}
+</script>
+</body>
+</html>
